@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پرده سلیمی | طراحی و نصب پرده در اراک</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ivory:      #F8F4EE;
+    --ivory-dark: #EDE7DC;
+    --beige:      #D9CFC2;
+    --warm-gray:  #9E9189;
+    --charcoal:   #3A3530;
+    --dark:       #1E1B18;
+    --bronze:     #A07B5A;
+    --bronze-lt:  #C9A882;
+    --white:      #FDFCFA;
+    --text-body:  #4A4440;
+    --text-muted: #8A8078;
+    --font:       'Vazirmatn', sans-serif;
+    --radius-sm:  6px;
+    --radius-md:  12px;
+    --radius-lg:  20px;
+    --transition: 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    background: var(--ivory);
+    color: var(--text-body);
+    line-height: 1.8;
+    overflow-x: hidden;
+    direction: rtl;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.25rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.4s, box-shadow 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(248,244,238,0.95);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 rgba(160,123,90,0.15);
+  }
+  .nav-logo {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--charcoal);
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--bronze); }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.3s;
+    letter-spacing: 0.01em;
+  }
+  .nav-links a:hover { color: var(--charcoal); }
+  .nav-cta {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--white);
+    background: var(--charcoal);
+    border: none;
+    padding: 0.6rem 1.4rem;
+    border-radius: 40px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .nav-cta:hover { background: var(--bronze); transform: translateY(-1px); }
+  .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+  .nav-hamburger span { display: block; width: 24px; height: 1.5px; background: var(--charcoal); transition: 0.3s; }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative;
+    height: 100dvh;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to left, rgba(248,244,238,0.08) 0%, rgba(30,27,24,0.38) 100%),
+      url('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1800&q=85&auto=format&fit=crop') center/cover no-repeat;
+    transform: scale(1.04);
+    transition: transform 8s ease-out;
+  }
+  .hero-bg.loaded { transform: scale(1); }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(248,244,238,0.55) 0%, rgba(30,27,24,0.1) 60%, transparent 100%);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 8vw;
+    max-width: 680px;
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.9s 0.3s ease, transform 0.9s 0.3s ease;
+  }
+  .hero-content.visible { opacity: 1; transform: none; }
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--bronze);
+    background: rgba(160,123,90,0.1);
+    border: 1px solid rgba(160,123,90,0.25);
+    padding: 0.35rem 0.9rem;
+    border-radius: 40px;
+    margin-bottom: 1.6rem;
+  }
+  .hero-headline {
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 300;
+    color: var(--charcoal);
+    line-height: 1.35;
+    margin-bottom: 1.2rem;
+    letter-spacing: -0.02em;
+  }
+  .hero-headline strong { font-weight: 700; color: var(--dark); display: block; }
+  .hero-sub {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: var(--text-body);
+    margin-bottom: 2.4rem;
+    max-width: 480px;
+    line-height: 1.9;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--white);
+    background: var(--charcoal);
+    border: none;
+    padding: 0.85rem 2rem;
+    border-radius: 40px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+  }
+  .btn-primary:hover { background: var(--bronze); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(160,123,90,0.3); }
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font);
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: var(--charcoal);
+    background: transparent;
+    border: 1.5px solid rgba(58,53,48,0.3);
+    padding: 0.85rem 2rem;
+    border-radius: 40px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.3s, color 0.3s, transform 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--charcoal); transform: translateY(-2px); }
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    right: 50%;
+    transform: translateX(50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    opacity: 0;
+    animation: fadeIn 1s 1.5s forwards;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--bronze-lt), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+  @keyframes scrollPulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
+  @keyframes fadeIn { to { opacity: 1; } }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 6rem 0; }
+  .container { max-width: 1160px; margin: 0 auto; padding: 0 2.5rem; }
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--bronze);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--bronze);
+  }
+  .section-title {
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 300;
+    color: var(--charcoal);
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+  }
+  .section-title strong { font-weight: 700; }
+  .section-desc {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.9;
+    max-width: 520px;
+    margin-top: 0.8rem;
+  }
+
+  /* ── STATS STRIP ── */
+  #stats {
+    background: var(--charcoal);
+    padding: 3.5rem 0;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0;
+  }
+  .stat-item {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    border-left: 1px solid rgba(255,255,255,0.08);
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  .stat-item:last-child { border-left: none; }
+  .stat-item.visible { opacity: 1; transform: none; }
+  .stat-num {
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: var(--bronze-lt);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .stat-unit { font-size: 1.2rem; font-weight: 300; }
+  .stat-label {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.5);
+    margin-top: 0.4rem;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--white); }
+  .projects-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 3.5rem;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: auto;
+    gap: 1.2rem;
+  }
+  .proj-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s, transform 0.7s;
+  }
+  .proj-card.visible { opacity: 1; transform: none; }
+  .proj-card:nth-child(1) { grid-column: 1 / 8; grid-row: 1; aspect-ratio: 4/3; }
+  .proj-card:nth-child(2) { grid-column: 8 / 13; grid-row: 1; aspect-ratio: 3/4; }
+  .proj-card:nth-child(3) { grid-column: 1 / 5; grid-row: 2; aspect-ratio: 1; }
+  .proj-card:nth-child(4) { grid-column: 5 / 9; grid-row: 2; aspect-ratio: 1; }
+  .proj-card:nth-child(5) { grid-column: 9 / 13; grid-row: 2; aspect-ratio: 1; }
+  .proj-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s var(--transition);
+    display: block;
+  }
+  .proj-card:hover .proj-img { transform: scale(1.04); }
+  .proj-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(30,27,24,0.7) 0%, transparent 55%);
+    opacity: 0;
+    transition: opacity 0.4s;
+    display: flex;
+    align-items: flex-end;
+    padding: 1.4rem;
+  }
+  .proj-card:hover .proj-overlay { opacity: 1; }
+  .proj-info { color: var(--white); }
+  .proj-title { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.2rem; }
+  .proj-location { font-size: 0.8rem; opacity: 0.7; }
+
+  /* ── COLLECTIONS ── */
+  #collections { background: var(--ivory); }
+  .collections-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.2rem;
+    margin-top: 3rem;
+  }
+  .coll-card {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--white);
+    border: 1px solid var(--ivory-dark);
+    transition: transform 0.4s, box-shadow 0.4s;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s, transform 0.6s, box-shadow 0.4s;
+  }
+  .coll-card.visible { opacity: 1; transform: translateY(0); }
+  .coll-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(58,53,48,0.1); }
+  .coll-img-wrap { aspect-ratio: 3/2; overflow: hidden; }
+  .coll-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+  .coll-card:hover .coll-img { transform: scale(1.05); }
+  .coll-body { padding: 1.2rem 1.4rem 1.4rem; }
+  .coll-name { font-size: 1.05rem; font-weight: 600; color: var(--charcoal); margin-bottom: 0.3rem; }
+  .coll-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; }
+  .coll-tag {
+    display: inline-block;
+    margin-top: 0.8rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--bronze);
+    background: rgba(160,123,90,0.1);
+    border: 1px solid rgba(160,123,90,0.2);
+    padding: 0.2rem 0.7rem;
+    border-radius: 20px;
+  }
+
+  /* ── WHY ── */
+  #why { background: var(--charcoal); color: var(--white); }
+  .why-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .why-left .section-label { color: var(--bronze-lt); }
+  .why-left .section-label::before { background: var(--bronze-lt); }
+  .why-left .section-title { color: var(--white); }
+  .why-left .section-desc { color: rgba(255,255,255,0.55); max-width: 420px; }
+  .why-quote {
+    margin-top: 2.5rem;
+    padding: 1.5rem 1.8rem;
+    border-right: 3px solid var(--bronze);
+    background: rgba(255,255,255,0.04);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  }
+  .why-quote p { font-size: 1rem; font-weight: 300; color: rgba(255,255,255,0.8); line-height: 1.85; font-style: italic; }
+  .why-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+  }
+  .why-feat {
+    padding: 1.4rem 1.6rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius-md);
+    transition: background 0.3s, border-color 0.3s, transform 0.3s;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.5s, transform 0.5s, background 0.3s;
+  }
+  .why-feat.visible { opacity: 1; transform: none; }
+  .why-feat:hover { background: rgba(255,255,255,0.08); border-color: rgba(160,123,90,0.3); transform: translateY(-2px); }
+  .feat-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.7rem;
+  }
+  .feat-title { font-size: 0.95rem; font-weight: 600; color: var(--white); margin-bottom: 0.3rem; }
+  .feat-desc { font-size: 0.82rem; color: rgba(255,255,255,0.45); line-height: 1.6; }
+
+  /* ── PROCESS ── */
+  #process { background: var(--white); }
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0;
+    margin-top: 3.5rem;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 2.5rem;
+    right: 2.5rem;
+    left: 2.5rem;
+    height: 1px;
+    background: linear-gradient(to left, var(--ivory-dark), var(--beige), var(--ivory-dark));
+  }
+  .step {
+    text-align: center;
+    padding: 0 1.5rem;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  .step.visible { opacity: 1; transform: none; }
+  .step-num {
+    width: 48px;
+    height: 48px;
+    background: var(--ivory);
+    border: 1.5px solid var(--beige);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--bronze);
+    position: relative;
+    z-index: 1;
+    transition: background 0.3s, border-color 0.3s;
+  }
+  .step:hover .step-num { background: var(--bronze); border-color: var(--bronze); color: var(--white); }
+  .step-title { font-size: 0.95rem; font-weight: 600; color: var(--charcoal); margin-bottom: 0.5rem; }
+  .step-desc { font-size: 0.82rem; color: var(--text-muted); line-height: 1.7; }
+
+  /* ── INSTALLMENT ── */
+  #installment {
+    background: linear-gradient(135deg, var(--ivory-dark) 0%, var(--ivory) 60%);
+    padding: 6rem 0;
+  }
+  .install-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .install-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--white);
+    border: 1px solid var(--beige);
+    border-radius: var(--radius-lg);
+    padding: 0.5rem 1rem;
+    font-size: 0.82rem;
+    color: var(--bronze);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+  }
+  .install-features { margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+  .install-feat {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: var(--white);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--ivory-dark);
+  }
+  .install-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--bronze);
+    margin-top: 0.5rem;
+    flex-shrink: 0;
+  }
+  .install-feat-text { font-size: 0.9rem; color: var(--text-body); line-height: 1.7; }
+  .install-visual {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--ivory-dark);
+    padding: 2.5rem;
+    text-align: center;
+  }
+  .install-icon { font-size: 3rem; margin-bottom: 1rem; }
+  .install-tagline { font-size: 1.15rem; font-weight: 300; color: var(--charcoal); line-height: 1.7; margin-bottom: 1.5rem; }
+  .install-tagline strong { font-weight: 700; display: block; font-size: 1.35rem; }
+
+  /* ── CONSULT ── */
+  #consult { background: var(--charcoal); }
+  .consult-inner { text-align: center; max-width: 620px; margin: 0 auto; }
+  .consult-inner .section-label { color: var(--bronze-lt); justify-content: center; }
+  .consult-inner .section-label::before { background: var(--bronze-lt); }
+  .consult-inner .section-title { color: var(--white); margin-bottom: 0.8rem; }
+  .consult-inner .section-desc { color: rgba(255,255,255,0.5); margin: 0 auto 3rem; text-align: center; }
+  .consult-channels {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .channel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 1.8rem 1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255,255,255,0.1);
+    text-decoration: none;
+    color: var(--white);
+    background: rgba(255,255,255,0.04);
+    transition: background 0.3s, border-color 0.3s, transform 0.3s;
+  }
+  .channel:hover { background: rgba(255,255,255,0.08); border-color: rgba(160,123,90,0.4); transform: translateY(-3px); }
+  .channel-icon { font-size: 1.8rem; }
+  .channel-name { font-size: 0.95rem; font-weight: 600; }
+  .channel-detail { font-size: 0.8rem; color: rgba(255,255,255,0.4); }
+  .consult-note { font-size: 0.85rem; color: rgba(255,255,255,0.3); margin-top: 1.5rem; }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: var(--white); }
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .testi-card {
+    padding: 2rem;
+    background: var(--ivory);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--ivory-dark);
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  .testi-card.visible { opacity: 1; transform: none; }
+  .testi-stars { color: var(--bronze); font-size: 0.85rem; margin-bottom: 1rem; letter-spacing: 2px; }
+  .testi-text { font-size: 0.92rem; color: var(--text-body); line-height: 1.8; font-style: italic; margin-bottom: 1.2rem; }
+  .testi-author { display: flex; align-items: center; gap: 0.7rem; }
+  .testi-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--beige);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--warm-gray);
+  }
+  .testi-name { font-size: 0.85rem; font-weight: 600; color: var(--charcoal); }
+  .testi-city { font-size: 0.78rem; color: var(--text-muted); }
+
+  /* ── CLOSING ── */
+  #closing {
+    position: relative;
+    height: 70vh;
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .closing-bg {
+    position: absolute;
+    inset: 0;
+    background: url('https://images.unsplash.com/photo-1567016432779-094069958ea5?w=1600&q=80&auto=format&fit=crop') center/cover no-repeat;
+  }
+  .closing-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to left, rgba(30,27,24,0.7) 0%, rgba(30,27,24,0.4) 100%);
+  }
+  .closing-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 8vw;
+    text-align: right;
+    color: var(--white);
+    max-width: 650px;
+  }
+  .closing-tagline {
+    font-size: clamp(1.6rem, 3.5vw, 2.5rem);
+    font-weight: 300;
+    line-height: 1.5;
+    margin-bottom: 0.8rem;
+    letter-spacing: -0.02em;
+  }
+  .closing-tagline strong { font-weight: 700; }
+  .closing-sub { font-size: 0.95rem; color: rgba(255,255,255,0.6); margin-bottom: 2rem; }
+  .closing-actions { display: flex; gap: 1rem; }
+  .btn-light {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--charcoal);
+    background: var(--white);
+    border: none;
+    padding: 0.85rem 2rem;
+    border-radius: 40px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .btn-light:hover { background: var(--ivory); transform: translateY(-2px); }
+  .btn-outline-light {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font);
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: var(--white);
+    background: transparent;
+    border: 1.5px solid rgba(255,255,255,0.4);
+    padding: 0.85rem 2rem;
+    border-radius: 40px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.3s, transform 0.2s;
+  }
+  .btn-outline-light:hover { border-color: rgba(255,255,255,0.8); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    padding: 3rem 0 2rem;
+    color: rgba(255,255,255,0.4);
+  }
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 2.5rem;
+  }
+  .footer-brand .nav-logo { color: var(--white); font-size: 1.25rem; display: block; margin-bottom: 1rem; }
+  .footer-brand p { font-size: 0.85rem; line-height: 1.8; }
+  .footer-col h4 { font-size: 0.85rem; font-weight: 600; color: rgba(255,255,255,0.7); margin-bottom: 1rem; letter-spacing: 0.04em; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .footer-col a { font-size: 0.82rem; color: rgba(255,255,255,0.35); text-decoration: none; transition: color 0.3s; }
+  .footer-col a:hover { color: rgba(255,255,255,0.7); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .footer-badge {
+    font-size: 0.78rem;
+    color: var(--bronze-lt);
+    background: rgba(160,123,90,0.1);
+    border: 1px solid rgba(160,123,90,0.2);
+    padding: 0.25rem 0.7rem;
+    border-radius: 20px;
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
+    .nav-links.open {
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      inset: 0;
+      background: var(--ivory);
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      z-index: 99;
+    }
+    .nav-links.open a { font-size: 1.3rem; color: var(--charcoal); }
+
+    .hero-content { padding: 0 1.5rem; max-width: 100%; }
+    .hero-actions { flex-direction: column; }
+    .btn-primary, .btn-ghost { text-align: center; justify-content: center; }
+
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+    .proj-card:nth-child(n) { grid-column: 1; grid-row: auto; aspect-ratio: 4/3; }
+
+    .why-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .why-features { grid-template-columns: 1fr; }
+
+    .install-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+
+    .consult-channels { grid-template-columns: 1fr; }
+
+    .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+
+    .process-steps::before { display: none; }
+
+    .closing-content { text-align: right; }
+    .closing-actions { flex-direction: column; }
+  }
+
+  @media (max-width: 600px) {
+    section { padding: 4rem 0; }
+    .container { padding: 0 1.25rem; }
+    .collections-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" href="#hero">پرده <span>سلیمی</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#projects">نمونه‌کارها</a></li>
+    <li><a href="#collections">کالکشن‌ها</a></li>
+    <li><a href="#why">چرا سلیمی</a></li>
+    <li><a href="#installment">اقساط</a></li>
+    <li><a href="#consult">تماس</a></li>
+  </ul>
+  <a href="https://wa.me/989XXXXXXXXX" class="nav-cta" target="_blank">مشاوره رایگان ←</a>
+  <button class="nav-hamburger" id="hamburger" aria-label="منو">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content" id="heroContent">
+    <div class="hero-tag">اراک · بیش از ۱۴ سال تجربه</div>
+    <h1 class="hero-headline">
+      نور، بخشی از
+      <strong>طراحی خانه است</strong>
+    </h1>
+    <p class="hero-sub">پرده‌هایی که با فضای خانه شما زندگی می‌کنند. طراحی، دوخت و نصب حرفه‌ای — با احترام به سلیقه و بودجه شما.</p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary">مشاهده نمونه‌کارها ←</a>
+      <a href="#consult" class="btn-ghost">دریافت مشاوره رایگان</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>پایین‌تر ببینید</span>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-num">۱۴<span class="stat-unit">+</span></div>
+        <div class="stat-label">سال تجربه</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">۸۰۰<span class="stat-unit">+</span></div>
+        <div class="stat-label">پروژه تکمیل‌شده</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">۵۰<span class="stat-unit">+</span></div>
+        <div class="stat-label">مدل پارچه اختصاصی</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">۱۰۰<span class="stat-unit">٪</span></div>
+        <div class="stat-label">رضایت مشتری</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="projects-header">
+      <div>
+        <div class="section-label">نمونه‌کارها</div>
+        <h2 class="section-title">پروژه‌های <strong>واقعی ما</strong></h2>
+        <p class="section-desc">هر خانه داستان خودش را دارد. اینجا بخشی از پروژه‌هایی است که با دقت طراحی، دوخته و نصب کرده‌ایم.</p>
+      </div>
+    </div>
+    <div class="projects-grid">
+      <div class="proj-card">
+        <img class="proj-img" src="1.png" alt="پروژه پذیرایی مدرن" loading="lazy">
+        <div class="proj-overlay">
+          <div class="proj-info">
+            <div class="proj-title">پذیرایی مدرن — اراک</div>
+            <div class="proj-location">پرده پانچ با حریر دولایه</div>
+          </div>
+        </div>
+      </div>
+      <div class="proj-card">
+        <img class="proj-img" src="2.png" alt="اتاق خواب آرام" loading="lazy">
+        <div class="proj-overlay">
+          <div class="proj-info">
+            <div class="proj-title">اتاق خواب — ویلا اراک</div>
+            <div class="proj-location">بلک‌اوت مدرن رنگ سرمه</div>
+          </div>
+        </div>
+      </div>
+      <div class="proj-card">
+        <img class="proj-img" src="3.png" alt="آپارتمان" loading="lazy">
+        <div class="proj-overlay">
+          <div class="proj-info">
+            <div class="proj-title">آپارتمان</div>
+            <div class="proj-location">سبک مینیمال</div>
+          </div>
+        </div>
+      </div>
+      <div class="proj-card">
+        <img class="proj-img" src="4.png" alt="سالن نشیمن" loading="lazy">
+        <div class="proj-overlay">
+          <div class="proj-info">
+            <div class="proj-title">نشیمن لوکس</div>
+            <div class="proj-location">ترکیب حریر و پارچه بلک‌اوت</div>
+          </div>
+        </div>
+      </div>
+      <div class="proj-card">
+        <img class="proj-img" src="5.png" alt="دفتر کار" loading="lazy">
+        <div class="proj-overlay">
+          <div class="proj-info">
+            <div class="proj-title">دفتر کار</div>
+            <div class="proj-location">سبک اداری مدرن</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTIONS -->
+<section id="collections">
+  <div class="container">
+    <div class="section-label">کالکشن‌ها</div>
+    <h2 class="section-title">سبک‌هایی برای <strong>هر خانه‌ای</strong></h2>
+    <p class="section-desc">پارچه‌ها و سبک‌های منتخب ما، برای فضاهای مختلف با روحیه‌های گوناگون.</p>
+    <div class="collections-grid">
+      <div class="coll-card">
+        <div class="coll-img-wrap">
+          <img class="coll-img" src="6.png" alt="مینیمال مدرن" loading="lazy">
+        </div>
+        <div class="coll-body">
+          <div class="coll-name">مینیمال مدرن</div>
+          <div class="coll-desc">سادگی هوشمندانه، رنگ‌های خنثی، فضای تمیز و آرامش‌بخش</div>
+          <div class="coll-tag">پرفروش‌ترین</div>
+        </div>
+      </div>
+      <div class="coll-card">
+        <div class="coll-img-wrap">
+          <img class="coll-img" src="11.png" alt="هتلی و آرام" loading="lazy">
+        </div>
+        <div class="coll-body">
+          <div class="coll-name">هتلی و آرام</div>
+          <div class="coll-desc">احساس اقامت در هتل — در خانه خودتان</div>
+          <div class="coll-tag">پرطرفدار</div>
+        </div>
+      </div>
+      <div class="coll-card">
+        <div class="coll-img-wrap">
+          <img class="coll-img" src="12.png" alt="حریر و نور طبیعی" loading="lazy">
+        </div>
+        <div class="coll-body">
+          <div class="coll-name">حریر و نور طبیعی</div>
+          <div class="coll-desc">نور نرم، سبک و رمانتیک — برای اتاق‌هایی که نیاز به تنفس دارند</div>
+        </div>
+      </div>
+      <div class="coll-card">
+        <div class="coll-img-wrap">
+          <img class="coll-img" src="13.png" alt="بلک‌اوت مدرن" loading="lazy">
+        </div>
+        <div class="coll-body">
+          <div class="coll-name">بلک‌اوت مدرن</div>
+          <div class="coll-desc">آرامش کامل خواب، کنترل نور، حریم خصوصی بدون مصالحه</div>
+        </div>
+      </div>
+      <div class="coll-card">
+        <div class="coll-img-wrap">
+          <img class="coll-img" src="10.png" alt="گرم و خانوادگی" loading="lazy">
+        </div>
+        <div class="coll-body">
+          <div class="coll-name">گرم و خانوادگی</div>
+          <div class="coll-desc">رنگ‌های گرم، پارچه‌های مقاوم، برای خانواده‌هایی که زندگی می‌کنند</div>
+          <div class="coll-tag">انتخاب خانواده‌ها</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="container">
+    <div class="why-inner">
+      <div class="why-left">
+        <div class="section-label">چرا سلیمی</div>
+        <h2 class="section-title" style="color:var(--white)">بیش از یک دهه <strong>دقت و اعتماد</strong></h2>
+        <p class="section-desc">از اولین روز تا امروز، هدف ما یک چیز بوده: اینکه مشتری با رضایت کامل خانه‌اش را ببندد.</p>
+        <div class="why-quote">
+          <p>«هر پروژه برای ما یک خانه است، نه یک فاکتور. به همین دلیل است که بیشتر مشتریان ما دوستان و آشنایان خانواده‌اند.»</p>
+        </div>
+      </div>
+      <div class="why-features">
+        <div class="why-feat"><div class="feat-icon">🕐</div><div class="feat-title">وقت‌شناسی</div><div class="feat-desc">نصب در زمان توافق‌شده، بدون تأخیر</div></div>
+        <div class="why-feat"><div class="feat-icon">📏</div><div class="feat-title">اندازه‌گیری دقیق</div><div class="feat-desc">بازدید رایگان و اندازه‌گیری حرفه‌ای</div></div>
+        <div class="why-feat"><div class="feat-icon">💬</div><div class="feat-title">مشاوره رایگان</div><div class="feat-desc">راهنمایی صادقانه برای انتخاب بهترین گزینه</div></div>
+        <div class="why-feat"><div class="feat-icon">🪡</div><div class="feat-title">دوخت اختصاصی</div><div class="feat-desc">تمام پرده‌ها در کارگاه خودمان دوخته می‌شوند</div></div>
+        <div class="why-feat"><div class="feat-icon">🏠</div><div class="feat-title">نصب تمیز</div><div class="feat-desc">نصب بدون آسیب به دیوار و دکور</div></div>
+        <div class="why-feat"><div class="feat-icon">💰</div><div class="feat-title">قیمت منصفانه</div><div class="feat-desc">پیش‌فاکتور شفاف، بدون هزینه پنهان</div></div>
+        <div class="why-feat"><div class="feat-icon">🔄</div><div class="feat-title">پشتیبانی بعد از نصب</div><div class="feat-desc">ما بعد از نصب هم پاسخگوییم</div></div>
+        <div class="why-feat"><div class="feat-icon">📦</div><div class="feat-title">اقساط آسان</div><div class="feat-desc">امکان پرداخت مرحله‌ای برای همه پروژه‌ها</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="container">
+    <div style="text-align:center; margin-bottom:0;">
+      <div class="section-label" style="justify-content:center">فرآیند کار</div>
+      <h2 class="section-title">از تماس تا <strong>تحویل</strong></h2>
+      <p class="section-desc" style="margin: 0.8rem auto 0; text-align:center;">یک فرآیند ساده و شفاف — بدون استرس، بدون ابهام.</p>
+    </div>
+    <div class="process-steps">
+      <div class="step">
+        <div class="step-num">۱</div>
+        <div class="step-title">تماس اولیه</div>
+        <div class="step-desc">با ما تماس بگیرید یا پیام دهید. مشاوره اولیه کاملاً رایگان است.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">۲</div>
+        <div class="step-title">بازدید و اندازه‌گیری</div>
+        <div class="step-desc">کارشناس ما به محل شما می‌آید، اندازه می‌گیرد و مشاوره سبک می‌دهد.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">۳</div>
+        <div class="step-title">انتخاب پارچه</div>
+        <div class="step-desc">از میان صدها نمونه پارچه، با راهنمایی ما بهترین را انتخاب می‌کنید.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">۴</div>
+        <div class="step-title">دوخت اختصاصی</div>
+        <div class="step-desc">پرده شما در کارگاه اختصاصی ما با دقت کامل دوخته می‌شود.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">۵</div>
+        <div class="step-title">نصب حرفه‌ای</div>
+        <div class="step-desc">نصب تمیز و دقیق در زمان توافق‌شده، بدون آسیب به خانه شما.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTALLMENT -->
+<section id="installment">
+  <div class="container">
+    <div class="install-inner">
+      <div>
+        <div class="install-badge">💳 پرداخت اقساطی</div>
+        <div class="section-label">تسهیلات ویژه</div>
+        <h2 class="section-title">راحتی در <strong>پرداخت</strong></h2>
+        <p class="section-desc">می‌دانیم که گاهی بودجه محدود است. به همین دلیل امکان پرداخت مرحله‌ای را برای همه پروژه‌ها فراهم کرده‌ایم.</p>
+        <div class="install-features">
+          <div class="install-feat">
+            <div class="install-dot"></div>
+            <div class="install-feat-text">پرداخت در ۳ تا ۶ مرحله، بدون بهره اضافه</div>
+          </div>
+          <div class="install-feat">
+            <div class="install-dot"></div>
+            <div class="install-feat-text">شروع کار با پیش‌پرداخت مناسب</div>
+          </div>
+          <div class="install-feat">
+            <div class="install-dot"></div>
+            <div class="install-feat-text">بقیه مبلغ پس از نصب و تأیید شما</div>
+          </div>
+          <div class="install-feat">
+            <div class="install-dot"></div>
+            <div class="install-feat-text">فاکتور رسمی و شفاف برای تمام مراحل</div>
+          </div>
+        </div>
+      </div>
+      <div class="install-visual">
+        <div class="install-icon">🏡</div>
+        <div class="install-tagline">
+          <strong>خانه رویایی‌تان</strong>
+          نیازی به انتظار ندارد
+        </div>
+        <p style="font-size:0.88rem; color:var(--text-muted); line-height:1.8; margin-bottom:1.5rem;">برای راحتی بیشتر خانواده‌ها، امکان پرداخت اقساطی برای همه پروژه‌ها — از کوچک تا بزرگ — فراهم است.</p>
+        <a href="#consult" class="btn-primary" style="width:100%; justify-content:center;">درباره اقساط بپرسید</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-label">نظر مشتریان</div>
+    <h2 class="section-title">آن‌ها <strong>چه می‌گویند</strong></h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">«از بازدید اول تا نصب نهایی همه چیز دقیق و حرفه‌ای بود. پرده‌ها دقیقاً همان چیزی بود که می‌خواستیم. واقعاً تشکر می‌کنیم.»</div>
+        <div class="testi-author">
+          <div class="testi-avatar">ر.م</div>
+          <div>
+            <div class="testi-name">رضا محمدی</div>
+            <div class="testi-city">اراک — خرداد ۱۴۰۳</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">«من به عنوان یک خانم خانه‌دار خیلی به جزئیات اهمیت می‌دهم. آقای سلیمی صبورانه راهنمایی کردند و نتیجه خیلی بهتر از انتظارم بود.»</div>
+        <div class="testi-author">
+          <div class="testi-avatar">س.ک</div>
+          <div>
+            <div class="testi-name">سارا کریمی</div>
+            <div class="testi-city">اراک — دی ۱۴۰۲</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">«پرداخت اقساطی خیلی کمکم کرد. بدون فشار مالی تونستم برای کل خونه پرده بگیرم. دقت و تمیزکاری نصبشون واقعاً ممتازه.»</div>
+        <div class="testi-author">
+          <div class="testi-avatar">ع.ت</div>
+          <div>
+            <div class="testi-name">علی تهرانی</div>
+            <div class="testi-city">اراک — مهر ۱۴۰۳</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONSULT -->
+<section id="consult">
+  <div class="container">
+    <div class="consult-inner">
+      <div class="section-label">تماس با ما</div>
+      <h2 class="section-title">مشاوره <strong>رایگان</strong></h2>
+      <p class="section-desc">همین حالا با ما در ارتباط باشید. پاسخ می‌دهیم، راهنمایی می‌کنیم — بدون هیچ تعهدی.</p>
+      <div class="consult-channels">
+        <a href="tel:+989XXXXXXXXX" class="channel">
+          <div class="channel-icon">📞</div>
+          <div class="channel-name">تماس تلفنی</div>
+          <div class="channel-detail">۰۹۱X-XXX-XXXX</div>
+        </a>
+        <a href="https://wa.me/989XXXXXXXXX" class="channel" target="_blank">
+          <div class="channel-icon">💬</div>
+          <div class="channel-name">واتساپ</div>
+          <div class="channel-detail">پیام مستقیم</div>
+        </a>
+        <a href="https://t.me/SalimiCurtains" class="channel" target="_blank">
+          <div class="channel-icon">✈️</div>
+          <div class="channel-name">تلگرام</div>
+          <div class="channel-detail">@SalimiCurtains</div>
+        </a>
+      </div>
+      <p class="consult-note">ساعت کاری: شنبه تا پنجشنبه · ۹ صبح تا ۸ شب</p>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section id="closing">
+  <div class="closing-bg"></div>
+  <div class="closing-overlay"></div>
+  <div class="closing-content reveal">
+    <h2 class="closing-tagline">
+      <strong>خانه‌ای آرام‌تر</strong>
+      از همین امروز شروع می‌شود
+    </h2>
+    <p class="closing-sub">یک تماس، یک بازدید رایگان — و فضایی که هرگز فراموش نخواهید کرد.</p>
+    <div class="closing-actions">
+      <a href="#consult" class="btn-light">همین الان تماس بگیرید</a>
+      <a href="#projects" class="btn-outline-light">مشاهده نمونه‌کارها</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="nav-logo" href="#hero">پرده <span style="color:var(--bronze-lt)">سلیمی</span></a>
+        <p>بیش از ۱۴ سال تجربه در طراحی، دوخت و نصب پرده در اراک. خانه‌ای آرام‌تر، شیک‌تر و حرفه‌ای‌تر — تخصص ماست.</p>
+      </div>
+      <div class="footer-col">
+        <h4>لینک‌های سریع</h4>
+        <ul>
+          <li><a href="#projects">نمونه‌کارها</a></li>
+          <li><a href="#collections">کالکشن‌ها</a></li>
+          <li><a href="#why">چرا سلیمی</a></li>
+          <li><a href="#installment">اقساط</a></li>
+          <li><a href="#consult">تماس</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>ارتباط</h4>
+        <ul>
+          <li><a href="tel:+989XXXXXXXXX">تماس تلفنی</a></li>
+          <li><a href="https://wa.me/989XXXXXXXXX" target="_blank">واتساپ</a></li>
+          <li><a href="https://t.me/SalimiCurtains" target="_blank">تلگرام</a></li>
+          <li><a href="#">اینستاگرام</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© ۱۴۰۳ پرده سلیمی — اراک، ایران · تمامی حقوق محفوظ است</span>
+      <div class="footer-badge">۱۴+ سال تجربه</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // NAV scroll behavior
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Hamburger menu
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  // Hero entrance
+  window.addEventListener('load', () => {
+    document.getElementById('heroBg').classList.add('loaded');
+    setTimeout(() => document.getElementById('heroContent').classList.add('visible'), 200);
+  });
+
+  // Intersection observer for reveal animations
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll(
+    '.stat-item, .proj-card, .coll-card, .why-feat, .step, .testi-card, .reveal'
+  ).forEach((el, i) => {
+    el.style.transitionDelay = (i % 4) * 0.08 + 's';
+    io.observe(el);
+  });
+
+  // Smooth internal nav
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
